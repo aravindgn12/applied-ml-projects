@@ -1,0 +1,15 @@
+.venv/
+.env*
+__pycache__/
+.ipynb_checkpoints/
+data/
+dataset/
+cropped/
+artifacts/
+inference_images/
+*.csv
+*.pt
+*.pth
+*.h5
+*.keras
+logs/
