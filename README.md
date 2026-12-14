@@ -1,8 +1,8 @@
-![Vision & Language · Image classification   /   English to Hindi translation](docs/header.svg)
+![Applied ML Projects · Image classification   /   English to Hindi translation](docs/header.svg)
 
 ![Python](https://img.shields.io/badge/Python-1354a8?style=flat-square) ![TensorFlow](https://img.shields.io/badge/TensorFlow-076880?style=flat-square) ![PyTorch](https://img.shields.io/badge/PyTorch-623bac?style=flat-square) ![Jupyter](https://img.shields.io/badge/Jupyter-1354a8?style=flat-square)
 
-# Machine learning projects
+# Applied ML Projects
 
 Two experiments, each with a self-contained Python baseline and an exploratory notebook. Start with the baseline to check the model on CPU without downloading a dataset.
 
