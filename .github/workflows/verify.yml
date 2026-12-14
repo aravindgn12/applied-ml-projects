@@ -1,0 +1,25 @@
+name: ML checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [brain-tumor-classification, english-hindi-translation]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install nbformat
+      - run: python -c "import nbformat as n; n.validate(n.read('experiment.ipynb', as_version=4))"
+      - if: matrix.project == 'english-hindi-translation'
+        run: python -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
+      - if: matrix.project == 'brain-tumor-classification'
+        run: python -m pip install -r requirements.txt
+      - run: python train.py
